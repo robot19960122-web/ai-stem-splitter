@@ -114,6 +114,34 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const path = new URL(request.url).pathname;
+    if (path.startsWith('/api/')) {
+      const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
+      if (request.method === 'GET' && path === '/api/auth/config') return json({auth_methods:['google'], connected:false});
+      if (request.method === 'GET' && path === '/api/auth/me') return json({user:null,batch:null});
+      if (request.method === 'GET' && ['/api/auth/google/start','/api/auth/google/callback'].includes(path)) return json({error:'google_not_connected'},503);
+      if (request.method === 'POST' && path === '/api/auth/logout') return json({ok:true});
+      if (request.method === 'GET' && path === '/api/pay/status') return json({keysBound:false,mode:env.SHIPSITE_ENVIRONMENT === 'preview'?'test':'live'});
+      if (request.method === 'POST' && path.startsWith('/api/pay/')) return json({error:'payments_not_connected'},503);
+      if (request.method === 'POST' && path === '/api/batch/grant') return json({error:'unauthenticated'},401);
+      if (request.method === 'POST' && path === '/api/_site/contact') {
+        const origin = request.headers.get('Origin');
+        if (origin && origin !== new URL(request.url).origin) return json({error:'origin_denied'},403);
+        const type = request.headers.get('Content-Type')?.split(';')[0];
+        if (!['application/json','application/x-www-form-urlencoded'].includes(type)) return json({error:'unsupported_media_type'},415);
+        let body;
+        try {
+          const reader=request.body?.getReader(); if(!reader) return json({error:'invalid_request'},400);
+          let size=0, text=''; const decoder=new TextDecoder();
+          while(true){const {done,value}=await reader.read(); if(done)break; size+=value.length; if(size>20480){await reader.cancel();return json({error:'payload_too_large'},413);}text+=decoder.decode(value,{stream:true});} text+=decoder.decode();
+          body=type==='application/json'?JSON.parse(text):Object.fromEntries(new URLSearchParams(text));
+        } catch {return json({error:'invalid_request'},400);}
+        if(!body || Object.keys(body).some(k=>!['email','message'].includes(k)) || typeof body.email!=='string' || body.email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) || typeof body.message!=='string' || !body.message.trim() || body.message.trim().length>4000) return json({error:'invalid_request'},400);
+        try {await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,email,message,created_at) VALUES(?,?,?,?)').bind(crypto.randomUUID(),body.email,body.message.trim(),Math.floor(Date.now()/1000)).run();} catch {return json({error:'db_unavailable'},503);}
+        return json({ok:true},201);
+      }
+      return json({error:'not_found'},404);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

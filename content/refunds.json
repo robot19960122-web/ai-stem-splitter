@@ -1,33 +1,25 @@
 {
-  "title": "AI Stem Splitter Refunds and Cancellation",
-  "description": "How to stop future subscription renewals or request a refund for a charge from AI Stem Splitter.",
-  "h1": "Refunds and Cancellation",
-  "heroText": "Stopping a renewal and requesting money back for a charge are separate actions.",
+  "title": "Refund Policy — AI Stem Splitter",
+  "description": "Refund Policy for AI Stem Splitter: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for AI Stem Splitter. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancellation",
-      "title": "Stop future renewals",
-      "body": "Cancel before the next renewal if you do not want another charge. If you need help finding your subscription or confirming cancellation, mention that in your support message."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "refund-requests",
-      "title": "Request a refund",
-      "body": "Request a refund through [Contact Support](/contact/). Include the payment reference, charge date and reason for the request. Any refund rights you have under applicable law still apply."
-    },
-    {
-      "id": "billing-period",
-      "title": "Check your billing period",
-      "body": "If you are unsure which period you selected, check your receipt against the [subscription billing options](/pricing/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refunds and Cancellation",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Stem Splitter"
-    }
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-05"
   }
 }

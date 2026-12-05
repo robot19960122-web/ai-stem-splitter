@@ -1,33 +1,40 @@
 {
-  "title": "AI Stem Splitter Privacy Policy",
-  "description": "How AI Stem Splitter handles your audio, subscription information and support messages.",
+  "title": "Privacy Policy — AI Stem Splitter",
+  "description": "Privacy Policy for AI Stem Splitter: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "This policy explains the difference between audio you select for separation and information you provide to pay for a plan or get help.",
+  "heroText": "This page states the privacy policy for AI Stem Splitter. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "audio",
-      "title": "Audio files",
-      "body": "Your browser reads and processes the audio you select; your songs are not uploaded for separation."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site does not actively collect personal data; browsing requires no account and no identifying information."
     },
     {
-      "id": "billing-support",
-      "title": "Billing and support",
-      "body": "Subscription information is used to manage paid access, and information sent through the support form is used to respond to your request. See the [Terms of Use](/terms/) for your responsibilities when working with recordings."
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
     },
     {
-      "id": "requests",
-      "title": "Privacy requests",
-      "body": "Use the [support form](/contact/) for a question about your personal information or to request deletion. Identify the account or prior message involved, without sending payment card details."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Stem Splitter"
-    }
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-05"
   }
 }

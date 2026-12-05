@@ -2,40 +2,12 @@
   "title": "AI Stem Splitter Pricing",
   "description": "AI Stem Splitter pricing for single songs and batch processing. Compare Free, Practice and Setlist before choosing a subscription.",
   "h1": "AI Stem Splitter pricing",
-  "heroText": "Split the occasional song for free, or choose a subscription when you routinely prepare tracks for rehearsal or a full set.",
+  "heroText": "Split a single song for free. Practice and Setlist batch plans are coming soon.",
   "ctas": [
     {
       "label": "Split a song for free",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Choose Practice monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "practice"
-    },
-    {
-      "label": "Choose Practice yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "practice_yearly"
-    },
-    {
-      "label": "Choose Setlist monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "setlist"
-    },
-    {
-      "label": "Choose Setlist yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "setlist_yearly"
     }
   ],
   "sections": [
