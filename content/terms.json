@@ -1,0 +1,33 @@
+{
+  "title": "AI Stem Splitter Terms of Use",
+  "description": "The terms for separating recordings and using paid features on AI Stem Splitter.",
+  "h1": "Terms of Use",
+  "heroText": "These terms apply when you use AI Stem Splitter to work with a recording or subscribe to a plan.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "rights",
+      "title": "Rights to your audio",
+      "body": "Use only recordings you have the right to process. Separating a recording does not give you permission to publish its parts or use them in a new release."
+    },
+    {
+      "id": "results",
+      "title": "Check your result",
+      "body": "Separation is an estimate of which sounds belong together. Listen to your export before relying on it in a rehearsal or production."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Paid access",
+      "body": "Use paid features within your plan's allowances and do not bypass its access checks. See [plan prices and billing periods](/pricing/) and the [refunds and cancellation policy](/refunds/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Stem Splitter"
+    }
+  }
+}

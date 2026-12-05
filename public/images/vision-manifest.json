@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T05:36:08.368Z",
+  "assets": {
+    "/images/downbeat.png": {
+      "path": "/images/downbeat.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#040419",
+        "#a286ab",
+        "#473853",
+        "#26192c",
+        "#b9a5d7"
+      ],
+      "contentDescription": "Close view of a seated drummer holding sticks beside a blue snare drum under purple and blue stage lighting.",
+      "subjectTags": [
+        "drummer",
+        "snare-drum",
+        "drumsticks",
+        "music",
+        "stage"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T05:36:08.368Z",
+      "sourceEtag": "19782a00571614910d505687cc618be4"
+    },
+    "/images/listen.png": {
+      "path": "/images/listen.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#080807",
+        "#171717",
+        "#060d14",
+        "#081119",
+        "#262629"
+      ],
+      "contentDescription": "A pair of black over-ear headphones hangs from a perforated music stand.",
+      "subjectTags": [
+        "headphones",
+        "music",
+        "audio-equipment",
+        "music-stand"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T05:36:08.368Z",
+      "sourceEtag": "1028cacbf461676d79fe7cc4976bc8cb"
+    },
+    "/images/rehearsal.png": {
+      "path": "/images/rehearsal.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#d3cac4",
+        "#ebe6e3",
+        "#e2dcd9",
+        "#ded7d2",
+        "#ccc3bc"
+      ],
+      "contentDescription": "A man sits at a drum kit in a bright, white room with a microphone stand and cables nearby.",
+      "subjectTags": [
+        "drummer",
+        "drum-kit",
+        "practice",
+        "microphone",
+        "room"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T05:36:08.368Z",
+      "sourceEtag": "55f1d4dc71af97695501da21efb282e2"
+    },
+    "/images/setlist.png": {
+      "path": "/images/setlist.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#756659",
+        "#978677",
+        "#866347",
+        "#87776a",
+        "#b8b1aa"
+      ],
+      "contentDescription": "Two musicians sit together in a living room, looking at a sheet of paper beside a guitar, amplifier, and music equipment.",
+      "subjectTags": [
+        "musicians",
+        "rehearsal",
+        "guitar",
+        "amplifier",
+        "sheet-music"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T05:36:08.368Z",
+      "sourceEtag": "79876052b9c107d74fe2f3f98c073f1d"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-05T05:36:08.368Z"
+  }
+}

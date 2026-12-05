@@ -1,0 +1,16 @@
+{
+  "name": "AI Stem Splitter",
+  "short_name": "AI Stem Splitter",
+  "description": "Split a song into vocals, drums, bass and other instruments on your device. Listen in sync and export aligned WAV stems.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3d847",
+  "theme_color": "#f3d847",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

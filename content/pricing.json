@@ -1,0 +1,187 @@
+{
+  "title": "AI Stem Splitter Pricing",
+  "description": "AI Stem Splitter pricing for single songs and batch processing. Compare Free, Practice and Setlist before choosing a subscription.",
+  "h1": "AI Stem Splitter pricing",
+  "heroText": "Split the occasional song for free, or choose a subscription when you routinely prepare tracks for rehearsal or a full set.",
+  "ctas": [
+    {
+      "label": "Split a song for free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Choose Practice monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "practice"
+    },
+    {
+      "label": "Choose Practice yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "practice_yearly"
+    },
+    {
+      "label": "Choose Setlist monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "setlist"
+    },
+    {
+      "label": "Choose Setlist yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "setlist_yearly"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a plan",
+      "body": "Monthly and yearly plans have the same batch allowance for each tier.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. One song at a time. Audition separated tracks in sync; export individual WAV files or a ZIP."
+        },
+        {
+          "title": "Practice",
+          "body": "Recommended for short rehearsal sets. $2.50 today (regular price ~~$5/month~~). $2.50 for your first month, for new customers only. Then $5/month. Up to 5 songs per batch."
+        },
+        {
+          "title": "Practice",
+          "body": "$4.17/month equivalent, billed $50 yearly. Save about 17%."
+        },
+        {
+          "title": "Setlist",
+          "body": "For preparing a full set. $9.99/month. Up to 20 songs per batch."
+        },
+        {
+          "title": "Setlist",
+          "body": "$8.33/month equivalent, billed $99.90 yearly. Save about 17%."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare workflows",
+      "body": "",
+      "table": {
+        "caption": "What each plan lets you do",
+        "columns": [
+          "Workflow",
+          "Free",
+          "Practice",
+          "Setlist"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Batch processing",
+              "Not included",
+              "Queue a rehearsal group",
+              "Queue a larger set"
+            ],
+            "recordKey": "batch-processing",
+            "observedAt": "2026-12-05T01:17:02.381Z"
+          },
+          {
+            "cells": [
+              "Retry a song within a batch",
+              "Not applicable",
+              "Included",
+              "Included"
+            ],
+            "recordKey": "retry-a-song-within-a-batch",
+            "observedAt": "2026-12-05T01:17:02.381Z"
+          },
+          {
+            "cells": [
+              "ZIP download organized by song",
+              "Not applicable",
+              "Included",
+              "Included"
+            ],
+            "recordKey": "zip-download-organized-by-song",
+            "observedAt": "2026-12-05T01:17:02.381Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05T01:17:02.381Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Review the charge before you subscribe."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When does the subscription renew?",
+      "answer": "It renews at the end of the billing period you select unless you cancel."
+    },
+    {
+      "question": "How can I stop renewal?",
+      "answer": "See [how cancellation works](/refunds/) before the next charge."
+    },
+    {
+      "question": "What if I need a refund?",
+      "answer": "Send the payment reference and reason through [Contact Support](/contact/). Cancellation on its own is not a refund request."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Stem Splitter",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When does the subscription renew?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It renews at the end of the billing period you select unless you cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I stop renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "See <a href=\"/refunds/\">how cancellation works</a> before the next charge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I need a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send the payment reference and reason through <a href=\"/contact/\">Contact Support</a>. Cancellation on its own is not a refund request."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

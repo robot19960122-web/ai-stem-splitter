@@ -1,0 +1,46 @@
+{
+  "title": "AI Stem Splitter Drum Remover",
+  "description": "Make a drumless practice track from a song on your device. Hear the original and separated drums in sync before exporting your mix.",
+  "h1": "Drum Remover",
+  "heroText": "Make room to play your own drum part over a recording. The separation runs in your browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "practice-tool",
+      "title": "Prepare a practice track",
+      "body": "Start with a WAV, MP3 or FLAC song from your device. A recording with a steady backbeat makes it easy to judge the result."
+    },
+    {
+      "id": "before-and-after",
+      "title": "Listen at the same beat",
+      "body": "Audition the original, isolated drums and drumless mix in sync. Compare the same chorus in each version.",
+      "items": [
+        {
+          "title": "Check the cymbal tails",
+          "body": "Audio bleed can leave some drum sound in the mix or pull part of another instrument into the isolated drums. Listen for both before exporting."
+        }
+      ]
+    },
+    {
+      "id": "drumless-export",
+      "title": "Take the mix to rehearsal",
+      "body": "Export a WAV with the separated drum track left out. For individually aligned parts instead, use [AI Stem Splitter song separation](/)."
+    },
+    {
+      "id": "closing",
+      "title": "Practice your part",
+      "body": "[Remove drums from your song](/drum-remover/#practice-tool)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Drum Remover",
+    "applicationCategory": "MultimediaApplication",
+    "url": "https://site.example/drum-remover/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Stem Splitter"
+    }
+  }
+}

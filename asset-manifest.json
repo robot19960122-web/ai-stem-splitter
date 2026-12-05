@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/downbeat.png",
+    "/images/listen.png",
+    "/images/rehearsal.png",
+    "/images/setlist.png",
+    "/images/vision-manifest.json",
+    "/images/entities/batch-processing.svg",
+    "/images/entities/retry-a-song-within-a-batch.svg",
+    "/images/entities/zip-download-organized-by-song.svg"
+  ],
+  "missing": []
+}

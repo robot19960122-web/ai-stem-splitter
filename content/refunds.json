@@ -1,0 +1,33 @@
+{
+  "title": "AI Stem Splitter Refunds and Cancellation",
+  "description": "How to stop future subscription renewals or request a refund for a charge from AI Stem Splitter.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "Stopping a renewal and requesting money back for a charge are separate actions.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancellation",
+      "title": "Stop future renewals",
+      "body": "Cancel before the next renewal if you do not want another charge. If you need help finding your subscription or confirming cancellation, mention that in your support message."
+    },
+    {
+      "id": "refund-requests",
+      "title": "Request a refund",
+      "body": "Request a refund through [Contact Support](/contact/). Include the payment reference, charge date and reason for the request. Any refund rights you have under applicable law still apply."
+    },
+    {
+      "id": "billing-period",
+      "title": "Check your billing period",
+      "body": "If you are unsure which period you selected, check your receipt against the [subscription billing options](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refunds and Cancellation",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Stem Splitter"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "title": "AI Stem Splitter Privacy Policy",
+  "description": "How AI Stem Splitter handles your audio, subscription information and support messages.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains the difference between audio you select for separation and information you provide to pay for a plan or get help.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio",
+      "title": "Audio files",
+      "body": "Your browser reads and processes the audio you select; your songs are not uploaded for separation."
+    },
+    {
+      "id": "billing-support",
+      "title": "Billing and support",
+      "body": "Subscription information is used to manage paid access, and information sent through the support form is used to respond to your request. See the [Terms of Use](/terms/) for your responsibilities when working with recordings."
+    },
+    {
+      "id": "requests",
+      "title": "Privacy requests",
+      "body": "Use the [support form](/contact/) for a question about your personal information or to request deletion. Identify the account or prior message involved, without sending payment card details."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Stem Splitter"
+    }
+  }
+}

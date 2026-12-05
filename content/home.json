@@ -1,0 +1,218 @@
+{
+  "title": "AI Stem Splitter — Free Song Separation",
+  "description": "Use AI Stem Splitter to split one song for free, listen to the parts together or on their own, and save the tracks for practice or editing.",
+  "h1": "AI Stem Splitter",
+  "heroText": "AI Stem Splitter separates a finished song into stems, or tracks that isolate different parts of the mix. Split one song at a time for free, without an account.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Split a song",
+      "body": "Start with a WAV, MP3 or FLAC file saved on your device. The song is processed in your browser and is not uploaded.",
+      "steps": [
+        {
+          "title": "Choose the right recording",
+          "body": "For rehearsal, pick the same take your band plays. A live version may have an extra chorus, a longer ending or a different count-in from the album version, even when the titles match."
+        },
+        {
+          "title": "Let separation finish",
+          "body": "The first run may need to download the files used for separation. How long the job takes depends on the song and the device, so allow time before you need the track in rehearsal."
+        },
+        {
+          "title": "Compare parts at the chorus",
+          "body": "With synchronized playback, hear a part on its own or listen to the mix without it. Try a transition into the chorus before judging the result from a quiet intro."
+        }
+      ]
+    },
+    {
+      "id": "four-stems",
+      "title": "What each stem contains",
+      "body": "The four stems follow the source categories described in [music separation research](https://arxiv.org/html/2211.08553v1). The categories are useful for different listening tasks, especially when two parts play similar rhythms.",
+      "items": [
+        {
+          "title": "Vocals",
+          "body": "Follow the phrasing around a pickup or the last word before a break. That can be an easier cue to remember than counting measures from the start of the verse."
+        },
+        {
+          "title": "Drums",
+          "body": "Listen for what actually changes in a fill: a move from snare to toms, an open hi-hat, or a kick that anticipates the downbeat. Those details can disappear behind a loud guitar."
+        },
+        {
+          "title": "Bass",
+          "body": "Check which notes land with the kick and which fall between hits. For learning a groove, the gap between those attacks can tell you more than the pitch of the bass line."
+        },
+        {
+          "title": "Other instruments",
+          "body": "Guitars, keys and the rest of the instrumentation share this track. If guitar and piano trade chords in a verse, expect both to be here rather than on separate tracks."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Bring the tracks with you",
+      "body": "WAV export gives you individual audio files, or you can save them all in a ZIP download. The files share a start point and length, even when a part comes in late.",
+      "steps": [
+        {
+          "title": "Open a session",
+          "body": "Unpack the ZIP before importing. In your editor, put each file on its own track at the same position on the timeline instead of dropping the files end to end."
+        },
+        {
+          "title": "Keep the quiet lead-in",
+          "body": "If the bass has no notes in the first bars, leave that silence in place. Trimming each track to its first audible note would move the parts relative to one another."
+        },
+        {
+          "title": "Check two landmarks",
+          "body": "Compare a clear hit near the start and a break near the end with the source recording. If things shift as the song progresses, check whether your editor stretched the clips to its project tempo."
+        },
+        {
+          "title": "Save a rehearsal copy",
+          "body": "Keep the source and your working session separate. If you cut a count-in or repeat a section later in your editor, name that version clearly so it does not get mistaken for the original arrangement."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Listen for leftovers",
+      "body": "A split estimates parts from a finished mix. The [separation project’s quality notes](https://github.com/facebookresearch/demucs) distinguish unwanted sounds from other tracks from changes to the sound of the part you meant to keep.",
+      "items": [
+        {
+          "title": "Audio bleed",
+          "body": "A cymbal can still be audible outside the drum track. Listen during a cymbal decay under a sustained chord; it is easier to spot there than in the middle of a fill."
+        },
+        {
+          "title": "Changes to tone",
+          "body": "A part may sound thinner or rougher on its own than it did in the recording. On a long note, check both the attack and the tail before deciding if the track suits your edit."
+        },
+        {
+          "title": "Judge it in context",
+          "body": "For quiet rudiment practice, a faint remaining hit might distract you. When playing the whole song at rehearsal level, the more useful test is whether you can clearly hear your own timing against the backing."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Prepare for rehearsal",
+      "body": "If you only need a backing track for drumless practice, use the [drum remover](/drum-remover/). Keep the full splitter for a rehearsal where you want to take different parts in and out of the mix.",
+      "steps": [
+        {
+          "title": "Pick a listening target",
+          "body": "Choose one passage before you start playing, such as the two bars leading into the last chorus. Note what you want to copy from the recording: the entrance, the accents or the placement of a fill."
+        },
+        {
+          "title": "Try your own part",
+          "body": "Play through the same passage and see if your fill still leaves room for the vocal pickup. If it collides, try ending the fill a beat earlier rather than changing the whole groove."
+        },
+        {
+          "title": "Write down the cue",
+          "body": "Save a cue you can recognize in rehearsal, such as the keyboard chord before the break. That gives you a way back into the arrangement even when the drummer is the one counting the song in."
+        }
+      ]
+    },
+    {
+      "id": "batch",
+      "title": "Prepare a set of songs",
+      "body": "For a stack of local recordings, [compare the batch plans](/pricing/). Batch processing runs through the queue one song at a time, lets you retry a song separately and packages the results by song.",
+      "items": [
+        {
+          "title": "Name alternate takes",
+          "body": "Before queuing two versions of a track, give the source files distinct names. Adding the take or rehearsal date helps you identify the right folder when you set up the next practice."
+        },
+        {
+          "title": "Keep set order separately",
+          "body": "Write down the performance order as a set list. The best order for preparing files is not always the order you will play them, especially if one tune still needs a fresh recording."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When a file fails",
+      "body": "Start by checking the source file itself. If you still cannot finish, [contact support](/contact/) with the step where the problem starts.",
+      "items": [
+        {
+          "title": "Check for an incomplete copy",
+          "body": "Play the saved file in your usual player and seek near the end. If a download or transfer stopped partway through, the opening may sound fine even though the last section is missing."
+        },
+        {
+          "title": "Try a shorter recording",
+          "body": "If a long recording won't finish, try a short file you already have. A successful short run is useful context when reporting a failure on a full rehearsal recording."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Split your song",
+      "body": "Start with the recording you want to work on."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I paste a streaming link?",
+      "answer": "No. Use a file already saved on your device that you have permission to process. A streaming link does not supply a local audio file."
+    },
+    {
+      "question": "Can I change the tempo or key here?",
+      "answer": "No. Make tempo or key changes in a separate audio editor. If you plan to keep several parts together, apply the same tempo change to each one."
+    },
+    {
+      "question": "Does saving a stem give me permission to release a remix?",
+      "answer": "No. Making an audio file does not give you rights to the recording or the underlying composition. Check the permissions for both before publishing a remix."
+    },
+    {
+      "question": "Will WAV make an older compressed source sound better?",
+      "answer": "No. Saving in WAV avoids another lossy encoding at export; it cannot restore detail that was lost before you opened the song."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Stem Splitter",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I paste a streaming link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Use a file already saved on your device that you have permission to process. A streaming link does not supply a local audio file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I change the tempo or key here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Make tempo or key changes in a separate audio editor. If you plan to keep several parts together, apply the same tempo change to each one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does saving a stem give me permission to release a remix?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Making an audio file does not give you rights to the recording or the underlying composition. Check the permissions for both before publishing a remix."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will WAV make an older compressed source sound better?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Saving in WAV avoids another lossy encoding at export; it cannot restore detail that was lost before you opened the song."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
