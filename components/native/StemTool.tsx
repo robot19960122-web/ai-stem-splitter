@@ -121,7 +121,7 @@ export default function StemTool({drumless}: {drumless: boolean}) {
       });
     } catch { setExporting(false); setError('Could not prepare the ZIP. Try downloading each WAV separately.'); }
   }
-  return <div className="stem-tool" data-capability={drumless ? 'drumless-song' : 'split-song'} data-operation={drumless ? 'practice-export' : 'aligned-export'}>
+  return <div className="stem-tool" data-capability={drumless ? 'drumless-song' : 'split-song'} data-operation={drumless ? 'practice-export' : 'aligned-export'} aria-busy={busy}>
     <label className="stem-drop" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); choose(e.dataTransfer.files[0]); }}>
       <span>Choose or drop one song</span>
       <input type="file" name={drumless ? 'practice-song' : 'song'} data-tool-input={drumless ? 'practice-song' : 'song'} accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" onChange={e => { choose(e.currentTarget.files?.[0]); e.currentTarget.value = ''; }}/>
@@ -150,8 +150,8 @@ export default function StemTool({drumless}: {drumless: boolean}) {
           <button type="button" aria-label={`Download ${label} WAV`} onClick={() => saveLane(i)}>Download WAV</button>
         </li>;
       })}</ul>
-      {!drumless && <button type="button" disabled={exporting} onClick={saveZip}>{exporting ? 'Packing ZIP…' : 'Download all stems (ZIP)'}</button>}
-      {exported && !drumless && <p>Working through a set? <a href="/pricing/">See upcoming batch features</a>.</p>}
+      {!drumless && <button type="button" disabled={exporting} onClick={saveZip}>{exporting ? 'Packing ZIP…' : 'Export four stems as ZIP'}</button>}
+      {exported && !drumless && <p>Working through a set? <a href="#batch-tool">See upcoming batch features</a>.</p>}
     </div>}
   </div>;
 }

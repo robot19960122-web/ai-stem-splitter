@@ -2,6 +2,10 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+const curl = promisify(execFile);
 
 const base = 'datasets/Retrobear/demucs.cpp/resolve/8f58ac0491bbea657275bcd3e38af1ab3a27bfc9/ggml-model-htdemucs-4s-f16.bin';
 const digest = '72b17c42d308982ddb5069bc3bf48b81a5aac4cb6516e4366c0fa7cef6df0064';
@@ -17,9 +21,28 @@ if (!bytes || !valid(bytes)) {
   const errors = [];
   for (const host of ['huggingface.co', 'hf-mirror.com']) {
     try {
-      const response = await fetch(`https://${host}/${base}`, { signal: AbortSignal.timeout(120_000) });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = Buffer.from(await response.arrayBuffer());
+      const partSize = 4 * 1024 * 1024;
+      const parts = new Array(Math.ceil(length / partSize));
+      // Request bounded ranges concurrently; a single large transfer can stall on a mirror.
+      const workers = Array.from({ length: 8 }, async (_, worker) => {
+        for (let i = worker; i < parts.length; i += 8) {
+          const start = i * partSize;
+          const end = Math.min(length, start + partSize) - 1;
+          const size = end - start + 1;
+          const { stdout } = await curl('curl', [
+            '--fail', '--silent', '--show-error', '--location', '--proto', '=https',
+            '--connect-timeout', '15', '--max-time', '90', '--retry', '1',
+            '--range', `${start}-${end}`, '--max-filesize', String(size),
+            `https://${host}/${base}?download=true&part=${i}`,
+          ], { encoding: 'buffer', maxBuffer: size + 1024, timeout: 185_000 });
+          if (stdout.length !== size) throw new Error(`Incomplete weight range ${i}`);
+          parts[i] = stdout;
+        }
+      });
+      const results = await Promise.allSettled(workers);
+      const failed = results.find(result => result.status === 'rejected');
+      if (failed) throw failed.reason;
+      const data = Buffer.concat(parts, length);
       if (!valid(data)) throw new Error('model size or SHA-256 mismatch');
       bytes = data;
       break;

@@ -5,8 +5,8 @@
 .stem-tool button, .stem-tool a[download] { border: 1px solid #62776d; border-radius: .45rem; background: #fdfefa; color: var(--stem-ink); font: inherit; cursor: pointer; padding: .4rem .75rem; min-height: 40px; }
 .stem-tool button:disabled { opacity: .7; cursor: default; }
 .stem-tool .stem-run { background: var(--stem-accent); color: white; min-width: min(11rem, 100%); min-height: 44px; font-weight: 700; }
-.stem-drop { display: grid; gap: .5rem; border: 1px dashed #62776d; border-radius: .55rem; padding: 1rem; margin-bottom: .75rem; }
-.stem-drop input { max-width: 100%; }
+.stem-drop { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; border: 1px dashed #62776d; border-radius: .55rem; padding: 1rem; margin-bottom: .75rem; }
+.stem-drop input { min-width: 0; width: 100%; box-sizing: border-box; }
 .stem-drop input::file-selector-button { min-height: 40px; color: var(--stem-ink); background: #fdfefa; border: 1px solid #62776d; border-radius: .45rem; cursor: pointer; margin-right: .5rem; }
 .stem-status { overflow-wrap: anywhere; }
 .stem-progress { width: 100%; }
