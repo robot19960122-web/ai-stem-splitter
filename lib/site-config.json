@@ -1,0 +1,1083 @@
+{
+  "title": "AI Stem Splitter",
+  "description": "Split a song into vocals, drums, bass and other instruments on your device. Listen in sync and export aligned WAV stems.",
+  "brandName": "AI Stem Splitter",
+  "domain": "ai-stem-splitter.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Stem Splitter — Free Song Separation",
+      "description": "Use AI Stem Splitter to split one song for free, listen to the parts together or on their own, and save the tracks for practice or editing.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "AI Stem Splitter",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "7f383ddec120e9c1a41249d5637d45a527d9978b939920a317d5f364ca3ca75c",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:3e4e027d8bf438f97ad3188966dad8b7b0043c0468cb1b04c613260e74357434",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Stem Splitter Pricing",
+      "description": "AI Stem Splitter pricing for single songs and batch processing. Compare Free, Practice and Setlist before choosing a subscription.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "3fb4e0878ea864a8f42f1dacaa8609b7fb430af30e429fa6623165e0f083a507",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:170c5cac835270d2b0711ee9a476e13c99cdef18e64a355c70cdf96cdfc8b9bf",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About AI Stem Splitter",
+      "description": "How AI Stem Splitter separates recorded music, what it leaves to your audio editor, and who runs the site.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d82f0379a5e2085327d97f597e74613c02237b0659f15bfd397831145c7d9576",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3d5bba0f3178c3b310c518cf4397d761a6db6cec22f37034dd75f8f02bdf4031",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "AI Stem Splitter Support",
+      "description": "Contact support about a split, a feature request, billing or a privacy request. Find out what to include in your message.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact Support",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8c18c572d5a479d334ae80049fbb791df27bbe3dd25066653afbd9eefffe65c3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:73a66080c2b9cb27462724cc89527895da1d2b1569eceddb2987413d7b29147d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "AI Stem Splitter Privacy Policy",
+      "description": "How AI Stem Splitter handles your audio, subscription information and support messages.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ced24c2e69bc99a18bf41a77825010461b912cbb9625b128422164e6fc603b7f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7fece337199eeb538c6ebbc6532d2883d925f014ca74ac9e844fe57e7c38c677",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "AI Stem Splitter Terms of Use",
+      "description": "The terms for separating recordings and using paid features on AI Stem Splitter.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7072830fec7df24f86943bd2c1ca13f6ebe6c74c0a65a51cddf91796fa216b49",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6f1258c20f8d24b8f55f5eed4469f1c6936288acdb796bb3ea9b14636826ba33",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "AI Stem Splitter Refunds and Cancellation",
+      "description": "How to stop future subscription renewals or request a refund for a charge from AI Stem Splitter.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds and Cancellation",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1f63a057f967760174f04f96259ba296796c118e3ee1aae8c856cf96bf8d9759",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:aafb8e79a853368525507330f941a049dc7cf71e0bae4a4c4a6a1a77840026b5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/drum-remover/",
+      "contentKey": "drum-remover",
+      "title": "AI Stem Splitter Drum Remover",
+      "description": "Make a drumless practice track from a song on your device. Hear the original and separated drums in sync before exporting your mix.",
+      "index": false,
+      "canonical": "/drum-remover/",
+      "navLabel": "Drum Remover",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/drum-remover/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "fe886ace2a68ecff8e68a0150bd02121cd848f3fc0e6879f47d4a264b0df1c69",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7eae4b179c3c8df9933f6afa62d39c7cab54b5edcd208636291cda68594b3c10",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Drum Remover",
+      "href": "/drum-remover/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f3d847",
+    "surface": "#ffffff",
+    "text": "#20251e",
+    "accent": "#384d28",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [],
+    "typeScale": 1.25,
+    "headingWeight": 720,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f3d847",
+      "surface": "#ffffff",
+      "text": "#20251e",
+      "accent": "#384d28",
+      "secondary": "#e8ecdd",
+      "gradient": {
+        "angle": 150,
+        "from": "#ddc743",
+        "to": "#bbae3e"
+      },
+      "font": "'Public Sans', Arial, sans-serif",
+      "headingFont": "'Anybody', Arial, sans-serif"
+    },
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.8,
+        "group": 1,
+        "section": 1.2
+      },
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your chorus without the drums",
+      "lede": "Separate a song on your device and hear the same beat with or without its drum part."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "variant": "四条同长声轨共用一根指针",
+          "source": "tool",
+          "capability": "split-song"
+        },
+        {
+          "type": "prose",
+          "source": "four-stems"
+        },
+        {
+          "type": "steps",
+          "source": "export"
+        },
+        {
+          "type": "prose",
+          "source": "limits"
+        },
+        {
+          "type": "media",
+          "source": "practice"
+        },
+        {
+          "type": "tool",
+          "variant": "折叠批次，在授权后打开",
+          "source": "batch",
+          "capability": "batch-songs"
+        },
+        {
+          "type": "faq",
+          "source": "troubleshooting"
+        },
+        {
+          "type": "actions",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "source": "tool",
+            "capability": "split-song"
+          },
+          {
+            "type": "prose",
+            "source": "four-stems"
+          },
+          {
+            "type": "steps",
+            "source": "export"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "media",
+            "source": "practice"
+          },
+          {
+            "type": "tool",
+            "source": "batch",
+            "capability": "batch-songs"
+          },
+          {
+            "type": "faq",
+            "source": "troubleshooting"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/drum-remover/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "source": "practice-tool",
+            "capability": "drumless-song"
+          },
+          {
+            "type": "prose",
+            "source": "before-and-after"
+          },
+          {
+            "type": "steps",
+            "source": "drumless-export"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "actions",
+            "source": "owner"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "Working data-shipsite-contact form with reply email, message"
+          },
+          {
+            "type": "prose",
+            "source": "messages"
+          },
+          {
+            "type": "prose",
+            "source": "reply"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "rights"
+          },
+          {
+            "type": "prose",
+            "source": "results"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "cancellation"
+          },
+          {
+            "type": "prose",
+            "source": "refund-requests"
+          },
+          {
+            "type": "prose",
+            "source": "billing-period"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "audio"
+          },
+          {
+            "type": "prose",
+            "source": "billing-support"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "split-song",
+      "title": "Split a song",
+      "jtbd": "Split a local WAV, MP3 or FLAC song into vocals, drums, bass and other instruments in the browser, play them in sync with solo and mute, and export aligned WAV files individually or as a ZIP.",
+      "inputs": [
+        {
+          "id": "song",
+          "kind": "file",
+          "label": "Choose a song",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "Complete 3–5 minute recording with vocals and drums; WAV, MP3 or FLAC, typically 4–55 MB."
+          }
+        }
+      ],
+      "output": {
+        "label": "Four stems",
+        "description": "Four full-length 44.1 kHz 16-bit PCM files with equal frame counts. Shared clock, seek, Original/Four stems audition, solo, mute, volume and WAV by row; ZIP below. Load htdemucs-4s-f16 after explicit"
+      },
+      "acceptance": [
+        {
+          "id": "aligned-export",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-player]",
+              "attr": "data-state",
+              "value": "ready",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-stem]",
+              "min": 4,
+              "max": 4
+            },
+            {
+              "do": "click",
+              "target": "Solo drums"
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "click",
+              "target": "Solo drums"
+            },
+            {
+              "do": "click",
+              "target": "Mute drums"
+            },
+            {
+              "do": "download",
+              "target": "Download drums WAV",
+              "type": "wav",
+              "minSeconds": 3.9
+            },
+            {
+              "do": "download",
+              "target": "Export four stems as ZIP",
+              "minBytes": 10000,
+              "type": "zip"
+            }
+          ],
+          "files": {
+            "song": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Weights and WASM downloaded from the site; no audio leaves the browser."
+    },
+    {
+      "id": "drumless-song",
+      "title": "Prepare a practice track",
+      "jtbd": "Separate a local WAV, MP3 or FLAC song in the browser, audition the original, isolated drums and drumless mix in sync, and export the mix without the separated drum stem as WAV.",
+      "inputs": [
+        {
+          "id": "practice-song",
+          "kind": "file",
+          "label": "Choose a practice song",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "Complete 3–5 minute rehearsal song with a backbeat, WAV, MP3 or FLAC, 4–55 MB."
+          }
+        }
+      ],
+      "output": {
+        "label": "Drumless mix",
+        "description": "Use the same local worker and measured download/chunk progress. Default to the sum of vocals, bass and other; compare original and isolated drums at the same position. Export 44.1 kHz 16-bit WAV."
+      },
+      "acceptance": [
+        {
+          "id": "practice-export",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-player]",
+              "attr": "data-state",
+              "value": "ready",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "select",
+              "target": "[data-audition]",
+              "value": "original"
+            },
+            {
+              "do": "select",
+              "target": "[data-audition]",
+              "value": "drums"
+            },
+            {
+              "do": "select",
+              "target": "[data-audition]",
+              "value": "drumless"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "download",
+              "target": "Export drumless mix as WAV",
+              "type": "wav",
+              "minSeconds": 3.9
+            }
+          ],
+          "files": {
+            "practice-song": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The recording, separated parts and practice mix stay on this device."
+    },
+    {
+      "id": "batch-songs",
+      "title": "Split queued songs",
+      "jtbd": "Queue local songs for an authorized batch, split them into four aligned WAV stems one by one with per-song retry, and export their stems in a ZIP organized by song.",
+      "inputs": [
+        {
+          "id": "songs",
+          "kind": "file",
+          "label": "Choose songs for this batch",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "song",
+            "profile": "A rehearsal set of full 3–5 minute WAV, MP3 or FLAC recordings, typically 4–55 MB per song."
+          }
+        }
+      ],
+      "output": {
+        "label": "Completed songs",
+        "description": "Authorized session: open batch with a valid signed grant; run one local split at a time. Per-song retry retains completed songs. Recheck grant before releasing a ZIP with four aligned PCM WAV files in"
+      },
+      "acceptance": [
+        {
+          "id": "set-archive",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Add selected songs to batch"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-batch]",
+              "attr": "data-state",
+              "value": "complete",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-song-state=complete]",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "do": "download",
+              "target": "Export completed songs as ZIP",
+              "minBytes": 20000,
+              "type": "zip"
+            }
+          ],
+          "files": {
+            "songs": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Only account, batch identity and song count are checked by the server, never audio or filenames."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Split a local WAV, MP3 or FLAC song into vocals, drums, bass and other instruments in the browser, play them in sync with solo and mute, and export aligned WAV files individually or as a ZIP.",
+      "Separate a local WAV, MP3 or FLAC song in the browser, audition the original, isolated drums and drumless mix in sync, and export the mix without the separated drum stem as WAV.",
+      "Queue local songs for an authorized batch, split them into four aligned WAV stems one by one with per-song retry, and export their stems in a ZIP organized by song."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "69f734f2773a1418f26b32c8661980300705bac61ed14360534d8557364a5e21",
+  "assetPlan": [
+    {
+      "path": "/images/downbeat.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A drummer striking a snare",
+      "source": "https://images.pexels.com/photos/8044195/pexels-photo-8044195.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-using-the-drums-8044195/",
+      "license": "pexels-license",
+      "attribution": "ANTONI SHKRABA production via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/listen.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A musician listening through headphones",
+      "source": "https://images.pexels.com/photos/5650531/pexels-photo-5650531.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-headphones-hanging-on-a-metal-wall-5650531/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "four-stems",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/rehearsal.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A drummer practicing at a kit",
+      "source": "https://images.pexels.com/photos/7802342/pexels-photo-7802342.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-playing-drums-7802342/",
+      "license": "pexels-license",
+      "attribution": "Pavel Danilyuk via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "practice",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/setlist.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Musicians rehearsing together",
+      "source": "https://images.pexels.com/photos/7802584/pexels-photo-7802584.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/men-sitting-on-the-couch-while-rehearsing-7802584/",
+      "license": "pexels-license",
+      "attribution": "Pavel Danilyuk via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "batch",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/batch-processing.svg",
+      "subject": "Batch processing",
+      "purpose": "",
+      "alt": "Batch processing",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "batch-processing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/retry-a-song-within-a-batch.svg",
+      "subject": "Retry a song within a batch",
+      "purpose": "",
+      "alt": "Retry a song within a batch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "retry-a-song-within-a-batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/zip-download-organized-by-song.svg",
+      "subject": "ZIP download organized by song",
+      "purpose": "",
+      "alt": "ZIP download organized by song",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "zip-download-organized-by-song",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#F3D847;--surface:#FFFFFF;--text:#20251E;--accent:#384D28;--secondary:#E8ECDD;--space:8px}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:17px/1.5 'Public Sans',Arial,sans-serif}.container{width:min(1200px,calc(100% - 32px));margin-inline:auto}h1,h2,h3{font-family:Anybody,Arial,sans-serif;letter-spacing:-.045em;line-height:1.05;text-wrap:balance}h1{font-size:clamp(44px,6.3vw,92px)}h2{font-size:32px}h3{font-size:26px}p,li{max-width:72ch;text-wrap:pretty}button,.pick,select{min-height:48px;border-radius:6px;padding:8px 16px;font:inherit;border:2px solid var(--accent)}select,progress,input[type=range]{appearance:none}select{padding-right:40px}.select-wrap{position:relative}.select-wrap:after{content:'';position:absolute;right:16px;top:40%;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}progress{width:100%;height:12px;background:#d2d9ca;color:var(--accent)}progress::-webkit-progress-bar{background:#d2d9ca}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}.drag-over .pick,.pick.drag-over{background:var(--accent);color:white;outline:3px solid var(--text)}input[type=range]{height:8px;background:#67745f;border-radius:4px}input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--accent);width:20px;height:20px;border-radius:50%}input[type=range]:hover,input[type=range]:active{background:#34452c}:focus-visible{outline:3px solid var(--text);outline-offset:3px}[data-state^=result] .wave{animation:waveIn 180ms ease-out}@keyframes waveIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){[data-state^=result] .wave{animation:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "split-song",
+      "drumless-song",
+      "batch-songs"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/downbeat.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "AI Stem Splitter",
+          "href": "/"
+        },
+        {
+          "label": "Drum Remover",
+          "href": "/drum-remover/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact Support",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refunds and Cancellation",
+          "href": "/refunds/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Use recordings you own or have permission to separate.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
+}

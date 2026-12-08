@@ -1,0 +1,33 @@
+{
+  "title": "About AI Stem Splitter",
+  "description": "How AI Stem Splitter separates recorded music, what it leaves to your audio editor, and who runs the site.",
+  "h1": "About AI Stem Splitter",
+  "heroText": "AI Stem Splitter is for musicians who want to hear a part clearly or rehearse against a recording with that part taken out.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "From recording to parts",
+      "body": "The tool reads a song from your device. Local processing in your browser produces separate tracks for vocals, drums, bass and other instruments, all aligned to the original timeline."
+    },
+    {
+      "id": "scope",
+      "title": "Separation, not editing",
+      "body": "The tool separates recorded sound; it does not transcribe a part into sheet music. Use the [song separation tool](/) to listen to the individual parts."
+    },
+    {
+      "id": "owner",
+      "title": "Who runs it",
+      "body": "AI Stem Splitter is an independent site run by its owner. Use the [support form](/contact/) to describe a problem with a separation or an export."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About AI Stem Splitter",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Stem Splitter"
+    }
+  }
+}

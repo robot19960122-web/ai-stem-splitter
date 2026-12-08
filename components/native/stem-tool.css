@@ -1,0 +1,23 @@
+.stem-workspace { scroll-margin-top: 1rem; }
+.stem-tool { --stem-ink: #162627; --stem-paper: #eef5f0; --stem-accent: #125443; color: var(--stem-ink); background: var(--stem-paper); border: 1px solid #62776d; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.8rem); }
+.stem-tool :is(button, input, a):focus-visible { outline: 3px solid #145b8e; outline-offset: 3px; }
+.stem-tool :is(button, input, progress) { accent-color: var(--stem-accent); }
+.stem-tool button, .stem-tool a[download] { border: 1px solid #62776d; border-radius: .45rem; background: #fdfefa; color: var(--stem-ink); font: inherit; cursor: pointer; padding: .4rem .75rem; min-height: 40px; }
+.stem-tool button:disabled { opacity: .7; cursor: default; }
+.stem-tool .stem-run { background: var(--stem-accent); color: white; min-width: min(11rem, 100%); min-height: 44px; font-weight: 700; }
+.stem-drop { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; border: 1px dashed #62776d; border-radius: .55rem; padding: 1rem; margin-bottom: .75rem; }
+.stem-drop input { min-width: 0; width: 100%; box-sizing: border-box; }
+.stem-drop input::file-selector-button { min-height: 40px; color: var(--stem-ink); background: #fdfefa; border: 1px solid #62776d; border-radius: .45rem; cursor: pointer; margin-right: .5rem; }
+.stem-status { overflow-wrap: anywhere; }
+.stem-progress { width: 100%; }
+.stem-steps, .stem-transport, .stem-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.stem-steps { padding: 0; list-style: none; }
+.stem-steps li { padding: .2rem .5rem; border: 1px solid #62776d; border-radius: .45rem; }
+.stem-steps [aria-current=step] { font-weight: 700; }
+.stem-transport input { flex: 1 1 8rem; min-width: 4rem; }
+.stem-lanes { list-style: none; margin: .65rem 0; padding: 0; }
+.stem-lanes li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .3rem 0; border-bottom: 1px solid #a3b2a9; }
+.stem-lanes strong { flex: 1 0 4rem; }
+.stem-tool a[download] { display: inline-flex; align-items: center; text-decoration: underline; }
+.stem-tool button[aria-pressed=true] { background: #cfe4d7; border-color: #125443; }
+.stem-error { color: #902321; }

@@ -1,0 +1,47 @@
+{
+  "title": "AI Stem Splitter Support",
+  "description": "Contact support about a split, a feature request, billing or a privacy request. Find out what to include in your message.",
+  "h1": "Contact Support",
+  "heroText": "Use the form to contact AI Stem Splitter. Leave an email address for the reply, and keep song files and card details out of your message.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "messages",
+      "title": "What to include",
+      "body": "Choose the details that fit your request.",
+      "items": [
+        {
+          "title": "A split or export problem",
+          "body": "For a problem with the [song splitter](/), include your browser, device, file format, what you expected to hear or save, and what happened instead. Quote any error message."
+        },
+        {
+          "title": "A feature request",
+          "body": "Tell us what you were trying to make and where you needed another step or a different result."
+        },
+        {
+          "title": "Billing and refunds",
+          "body": "Include your account email, charge date and receipt reference if you have one. For refund requests, see [refunds and cancellation](/refunds/)."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Describe the data or earlier message your request concerns. See the [privacy policy](/privacy/) for what the site handles."
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "title": "After you write",
+      "body": "AI Stem Splitter is an independent site run by its owner. The owner replies by email after reviewing your message and cannot grant permission to use someone else's recording."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Support",
+    "url": "https://site.example/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Stem Splitter"
+    }
+  }
+}
