@@ -36,4 +36,12 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
-export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {'/pricing/':Pricing,'/contact/':Contact,'/about/':About,'/privacy/':Privacy,'/terms/':Terms,'/refunds/':Refunds,};
+// PageRenderer looks up normalizeRoutePath(path), which retains only the root slash.
+export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+  '/pricing': Pricing,
+  '/contact': Contact,
+  '/about': About,
+  '/privacy': Privacy,
+  '/terms': Terms,
+  '/refunds': Refunds,
+};
