@@ -121,21 +121,21 @@ export default function StemTool({drumless}: {drumless: boolean}) {
       });
     } catch { setExporting(false); setError('Could not prepare the ZIP. Try downloading each WAV separately.'); }
   }
-  return <div className="stem-tool" data-capability={drumless ? 'drumless-song' : 'split-song'}>
+  return <div className="stem-tool" data-capability={drumless ? 'drumless-song' : 'split-song'} data-operation={drumless ? 'practice-export' : 'aligned-export'}>
     <label className="stem-drop" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); choose(e.dataTransfer.files[0]); }}>
       <span>Choose or drop one song</span>
-      <input type="file" name="audio" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" onChange={e => { choose(e.currentTarget.files?.[0]); e.currentTarget.value = ''; }}/>
+      <input type="file" name={drumless ? 'practice-song' : 'song'} data-tool-input={drumless ? 'practice-song' : 'song'} accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" onChange={e => { choose(e.currentTarget.files?.[0]); e.currentTarget.value = ''; }}/>
       {file && <span className="stem-status">{file.name}</span>}
     </label>
     <p>Audio stays on this device. First run downloads the 81 MB model.</p>
-    {busy ? <button type="button" onClick={reset}>Cancel</button> : <button type="button" className="stem-run" data-operation={drumless ? 'practice-export' : 'aligned-export'} onClick={() => void run()}>{drumless ? 'Remove drums' : 'Split song'}</button>}
+    {busy ? <button type="button" onClick={reset}>Cancel</button> : <button type="button" className="stem-run" data-tool-primary onClick={() => void run()}>{drumless ? 'Remove drums' : 'Split song'}</button>}
     {stage >= 0 && <div>
       <p role="status">{steps[stage]}</p>
       {busy && <progress className="stem-progress" aria-label="Separation progress" value={progress} max={1}/>}
       {busy && <ol className="stem-steps">{steps.map((step,i) => <li key={step} aria-current={stage === i ? 'step' : undefined}>{i < stage ? '✓ ' : ''}{step}</li>)}</ol>}
     </div>}
     {error && <p role="alert" className="stem-error">{error}</p>}
-    {lanes && <div data-player data-tool-output>
+    {lanes && <div data-player data-state="ready" data-tool-output>
       <div className="stem-transport">
         <button type="button" onClick={() => void toggle()}>{playing ? 'Pause' : 'Play'}</button>
         <input type="range" aria-label="Playback position" min={0} max={player.current?.duration ?? 0} step={.01} value={time} onChange={e => { player.current?.seek(e.currentTarget.valueAsNumber); setTime(e.currentTarget.valueAsNumber); }}/>

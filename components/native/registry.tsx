@@ -4,6 +4,7 @@ import About from './About';
 import Privacy from './Privacy';
 import Terms from './Terms';
 import Refunds from './Refunds';
+import StemPage from './StemPage';
 import type { ComponentType } from "react";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
@@ -38,6 +39,8 @@ export type NativeRouteProps = {
 
 // PageRenderer looks up normalizeRoutePath(path), which retains only the root slash.
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+  '/': StemPage,
+  '/drum-remover': StemPage,
   '/pricing': Pricing,
   '/contact': Contact,
   '/about': About,
