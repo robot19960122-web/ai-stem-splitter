@@ -110,6 +110,19 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Isolate-local abuse guard. Visitor keys are never written to storage.
+const eventLimits = new Map();
+let limitWindow = -1;
+function allowEvent(request) {
+  const window = Math.floor(Date.now() / 60000);
+  if (window !== limitWindow) { eventLimits.clear(); limitWindow = window; }
+  const key = (request.headers.get('x-shipsite-qa-visit') || request.headers.get('CF-Connecting-IP') || 'local').slice(0, 128);
+  const used = eventLimits.get(key) ?? 0;
+  if (used >= 90 || (!used && eventLimits.size >= 10000)) return false;
+  eventLimits.set(key, used + 1);
+  return true;
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -124,6 +137,48 @@ export default {
       if (request.method === 'GET' && path === '/api/pay/status') return json({keysBound:false,mode:env.SHIPSITE_ENVIRONMENT === 'preview'?'test':'live'});
       if (request.method === 'POST' && path.startsWith('/api/pay/')) return json({error:'payments_not_connected'},503);
       if (request.method === 'POST' && path === '/api/batch/grant') return json({error:'unauthenticated'},401);
+      if (request.method === 'POST' && path === '/api/_site/events') {
+        const origin = request.headers.get('Origin');
+        if (origin && origin !== new URL(request.url).origin) return json({error:'origin_denied'},403);
+        let body;
+        try {
+          const reader = request.body?.getReader();
+          if (!reader) return json({error:'invalid_request'},400);
+          const decoder = new TextDecoder();
+          let size = 0, text = '';
+          while (true) {
+            const {done, value} = await reader.read();
+            if (done) break;
+            size += value.length;
+            if (size > 8192) {
+              await reader.cancel();
+              return json({error:'payload_too_large'},413);
+            }
+            text += decoder.decode(value, {stream:true});
+          }
+          body = JSON.parse(text + decoder.decode());
+        } catch { return json({error:'invalid_request'},400); }
+        const {name, path: eventPath, props = {}} = body ?? {};
+        if (typeof name !== 'string' || !/^[a-z][a-z0-9_]{1,39}$/.test(name) ||
+            ['purchase','refund','checkout_started','checkout_completed','checkout','first_paid_use'].includes(name) ||
+            typeof eventPath !== 'string' || !/^\/(?!\/)[^?#\s\\]{0,511}$/.test(eventPath) ||
+            !props || typeof props !== 'object' || Array.isArray(props) || Object.keys(props).length > 20 ||
+            Object.entries(props).some(([key, value]) => !/^[a-z][a-z0-9_]{0,39}$/.test(key) ||
+              !(typeof value === 'boolean' || Number.isFinite(value) ||
+                (typeof value === 'string' && /^[a-z0-9_./:+-]{1,253}$/i.test(value))))) return json({error:'invalid_event'},400);
+        if (!allowEvent(request)) return json({error:'rate_limited'},429);
+        const id = 'evt_' + Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, '0')).join('');
+        try {
+          const now = Date.now();
+          await env.DB.batch([
+            env.DB.prepare('INSERT INTO shipsite_events (id,name,path,props,occurred_at) VALUES (?,?,?,?,?)')
+              .bind(id, name, eventPath, JSON.stringify(props), new Date(now).toISOString()),
+            env.DB.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?')
+              .bind(new Date(now - 90 * 86400000).toISOString()),
+          ]);
+        } catch { return json({error:'db_unavailable'},503); }
+        return json({ok:true,id},201);
+      }
       if (request.method === 'POST' && path === '/api/_site/contact') {
         const origin = request.headers.get('Origin');
         if (origin && origin !== new URL(request.url).origin) return json({error:'origin_denied'},403);

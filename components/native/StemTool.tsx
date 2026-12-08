@@ -3,6 +3,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {zip} from 'fflate';
 import {parts, readSong, wav, type Stereo} from '../../lib/stem-audio';
+import {reportSiteEvent} from '../../lib/site-events';
 import {StemPlayer} from '../../lib/stem-player';
 import {separate} from '../../lib/stem-separation';
 
@@ -22,6 +23,11 @@ export default function StemTool({drumless}: {drumless: boolean}) {
   const [time, setTime] = useState(0);
   const [exporting, setExporting] = useState(false);
   const [exported, setExported] = useState(false);
+  const attempt = useRef({id: '', started: false, complete: false, failed: false});
+  const jobReported = useRef(false);
+  const [exportFormat, setExportFormat] = useState('');
+  const [confirmed, setConfirmed] = useState(false);
+  const mode = drumless ? 'drumless' : 'single';
   const player = useRef<StemPlayer | null>(null);
   const job = useRef<AbortController | null>(null);
   const busy = stage >= 0 && stage < 3;
@@ -47,17 +53,39 @@ export default function StemTool({drumless}: {drumless: boolean}) {
     player.current?.mix([...lanes.map((_, i) => Number(!original && !muted.includes(i) && (solo === undefined || solo === i))), Number(original)]);
   }, [lanes, original, muted, solo]);
 
+  function followUp(action: string) {
+    if (!attempt.current.complete || jobReported.current) return;
+    jobReported.current = true;
+    reportSiteEvent('tool_job', {action, mode, attempt_id: attempt.current.id});
+  }
+  useEffect(() => {
+    function leave() {
+      if (!attempt.current.complete || jobReported.current) return;
+      jobReported.current = true;
+      reportSiteEvent('tool_job', {action: 'leave', mode, attempt_id: attempt.current.id});
+    }
+    window.addEventListener('pagehide', leave);
+    return () => window.removeEventListener('pagehide', leave);
+  }, [mode]);
+
   function reset() {
     resultEpoch.current++;
     job.current?.abort(); job.current = null;
     player.current?.close(); player.current = null;
     setPlaying(false); setTime(0); setLanes(undefined); setError(''); setStage(-1);
-    setProgress(0); setOriginal(false); setMuted([]); setSolo(undefined); setExported(false); setExporting(false);
+    setProgress(0); setOriginal(false); setMuted([]); setSolo(undefined); setExported(false); setExporting(false); setExportFormat('');
   }
-  function choose(next?: File) { if (next) { reset(); setFile(next); } }
+  function choose(next?: File) { if (next) { followUp('another'); reset(); setConfirmed(false); setFile(next); } }
   async function run() {
     if (!file) { setError('Choose an audio file first.'); return; }
+    followUp('retry');
     reset();
+    const current = attempt.current;
+    current.id ||= crypto.randomUUID();
+    const props = {mode, attempt_id: current.id};
+    reportSiteEvent('task_start', {...props, entry: 'file', ...(current.started && {retry: true})});
+    current.started = true;
+    let decoded = false;
     const controller = new AbortController();
     job.current = controller;
     const {signal} = controller;
@@ -65,6 +93,8 @@ export default function StemTool({drumless}: {drumless: boolean}) {
       setStage(0);
       const song = await readSong(file).catch(() => { throw new Error('Could not read this recording. Choose a supported, intact audio file.'); });
       if (signal.aborted) return;
+      decoded = true;
+      reportSiteEvent('decode_ok', props);
       setStage(1); setProgress(.05);
       // Keep the original for immediate, sample-aligned A/B listening.
       const separated = await separate([song[0].slice(), song[1].slice()], signal, (processing, fraction) => {
@@ -81,7 +111,15 @@ export default function StemTool({drumless}: {drumless: boolean}) {
         setPlaying(false); setTime(player.current?.time ?? 0);
       });
       setLanes(outputs); setProgress(1); setStage(3);
+      if (!current.complete) {
+        current.complete = true;
+        reportSiteEvent('task_complete', props);
+      }
     } catch (failure) {
+      if (!signal.aborted && !current.failed) {
+        current.failed = true;
+        reportSiteEvent('task_error', {...props, reason: decoded ? 'separation_failed' : 'decode_failed'});
+      }
       if (!signal.aborted) { setStage(-1); setError(failure instanceof Error ? failure.message : 'Could not separate this recording. Try again.'); }
     } finally {
       if (job.current === controller) job.current = null;
@@ -91,7 +129,7 @@ export default function StemTool({drumless}: {drumless: boolean}) {
     const playback = player.current;
     if (!playback) return;
     try {
-      if (playback.active) playback.pause(); else await playback.play();
+      if (playback.active) playback.pause(); else { await playback.play(); if (player.current === playback) followUp('play'); }
       if (player.current === playback) { setPlaying(playback.active); setTime(playback.time); }
     } catch { if (player.current === playback) setError('Could not start playback. Try pressing Play again.'); }
   }
@@ -100,7 +138,10 @@ export default function StemTool({drumless}: {drumless: boolean}) {
     const link = document.createElement('a'); link.href = url; link.download = name;
     document.body.append(link); link.click(); link.remove();
     urls.current.set(url, window.setTimeout(() => { URL.revokeObjectURL(url); urls.current.delete(url); }, 30000));
-    setExported(true);
+    const format = drumless ? 'practice_wav' : blob.type === 'application/zip' ? 'zip' : 'stem_wav';
+    reportSiteEvent('export', {format, mode, attempt_id: attempt.current.id});
+    followUp('download');
+    setExported(true); setExportFormat(format);
   }
   const name = file?.name.replace(/\.[^.]+$/, '') || 'song';
   function saveLane(index: number) {
@@ -138,19 +179,23 @@ export default function StemTool({drumless}: {drumless: boolean}) {
     {lanes && <div data-player data-state="ready" data-tool-output>
       <div className="stem-transport">
         <button type="button" onClick={() => void toggle()}>{playing ? 'Pause' : 'Play'}</button>
-        <input type="range" aria-label="Playback position" min={0} max={player.current?.duration ?? 0} step={.01} value={time} onChange={e => { player.current?.seek(e.currentTarget.valueAsNumber); setTime(e.currentTarget.valueAsNumber); }}/>
-        <button type="button" aria-pressed={original} onClick={() => setOriginal(!original)}>Original mix</button>
+        <input type="range" aria-label="Playback position" min={0} max={player.current?.duration ?? 0} step={.01} value={time} onChange={e => { followUp('adjust'); player.current?.seek(e.currentTarget.valueAsNumber); setTime(e.currentTarget.valueAsNumber); }}/>
+        <button type="button" aria-pressed={original} onClick={() => { followUp('adjust'); setOriginal(!original); }}>Original mix</button>
       </div>
       <ul className="stem-lanes">{lanes.map((_,i) => {
         const label = drumless ? 'Drumless track' : labels[i];
         return <li key={label} data-stem={drumless ? 'drumless' : parts[i]}>
           <strong>{label}</strong>
-          {!drumless && <><button type="button" aria-label={`Solo ${label}`} aria-pressed={solo === i} onClick={() => { setOriginal(false); setSolo(solo === i ? undefined : i); setMuted(list => list.filter(value => value !== i)); }}>Solo</button>
-          <button type="button" aria-label={`Mute ${label}`} aria-pressed={muted.includes(i)} onClick={() => { setOriginal(false); setMuted(muted.includes(i) ? muted.filter(x => x !== i) : [...muted,i]); }}>Mute</button></>}
+          {!drumless && <><button type="button" aria-label={`Solo ${label}`} aria-pressed={solo === i} onClick={() => { followUp('adjust'); setOriginal(false); setSolo(solo === i ? undefined : i); setMuted(list => list.filter(value => value !== i)); }}>Solo</button>
+          <button type="button" aria-label={`Mute ${label}`} aria-pressed={muted.includes(i)} onClick={() => { followUp('adjust'); setOriginal(false); setMuted(muted.includes(i) ? muted.filter(x => x !== i) : [...muted,i]); }}>Mute</button></>}
           <button type="button" aria-label={`Download ${label} WAV`} onClick={() => saveLane(i)}>Download WAV</button>
         </li>;
       })}</ul>
       {!drumless && <button type="button" disabled={exporting} onClick={saveZip}>{exporting ? 'Packing ZIP…' : 'Export four stems as ZIP'}</button>}
+      {exportFormat && !confirmed && <button type="button" onClick={() => {
+        setConfirmed(true);
+        reportSiteEvent('export_confirmed', {format: exportFormat});
+      }}>I reopened the downloaded file</button>}
       {exported && !drumless && <p>Working through a set? <a href="#batch-tool">See upcoming batch features</a>.</p>}
     </div>}
   </div>;

@@ -61,3 +61,13 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-bc71de2f-b9f-ai-stem-splitte.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "ai-stem-splitter-bc71de2f-preview"
+database_id = "697e3e5f-62c2-4a53-91d3-8299093b23de"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ai-stem-splitter-bc71de2f-production"
+database_id = "c2a549ff-fe9c-4377-8a72-a9af5733a124"
