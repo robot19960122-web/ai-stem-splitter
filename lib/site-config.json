@@ -1072,6 +1072,7 @@
     }
   ],
   "footerNote": "Use recordings you own or have permission to separate.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1080,7 +1081,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-ZPFRFK6Y2Y"
   }

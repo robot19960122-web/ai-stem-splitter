@@ -20,7 +20,8 @@ export function reportSiteEvent(name: string, props: Props = {}) {
   }
   if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production') return;
   try {
-    browser.gtag?.('event', name, props);
+    // GA4 sends the page view when its production tag is configured.
+    if (name !== 'page_view') browser.gtag?.('event', name, props);
     browser.plausible?.(name, {props});
     browser.clarity?.('event', name);
     browser.clarity?.('set', 'funnel_step', name);
